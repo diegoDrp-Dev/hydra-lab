@@ -1,0 +1,61 @@
+services:
+  # Port 4000 - Completely insecure API
+  insecure-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.insecure-api
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - hydra-lab-network
+    container_name: hydra-lab-insecure-api
+    command: npm run start:insecure-api
+
+  # Port 4001 - Vulnerable web application
+  vulnerable-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.vulnerable-web
+    ports:
+      - "4001:4001"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - hydra-lab-network
+    container_name: hydra-lab-vulnerable-web
+    command: npm run start:vulnerable-web
+
+  # Port 4002 - Fake login endpoint with weak auth
+  fake-login:
+    build:
+      context: .
+      dockerfile: Dockerfile.fake-login
+    ports:
+      - "4002:4002"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - hydra-lab-network
+    container_name: hydra-lab-fake-login
+    command: npm run start:fake-login
+
+  # Port 4003 - Mixed headers (partial security)
+  mixed-headers:
+    build:
+      context: .
+      dockerfile: Dockerfile.mixed-headers
+    ports:
+      - "4003:4003"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - hydra-lab-network
+    container_name: hydra-lab-mixed-headers
+    command: npm run start:mixed-headers
+
+networks:
+  hydra-lab-network:
+    driver: bridge
+    name: hydra-lab-network

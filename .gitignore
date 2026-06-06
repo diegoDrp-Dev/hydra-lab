@@ -1,0 +1,50 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build outputs
+dist/
+out/
+*.tsbuildinfo
+
+# Environment variables (SENSITIVE DATA)
+# Never commit your real .env file as it contains JWT tokens and credentials
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# Security: Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Security: Local credentials and registry auth
+.npmrc
+.yarnrc
+.pypirc
+
+# Lab Artifacts and Captured Data (Anti-leak)
+captured-tokens/
+scan-results/
+demo-output/
+*.token
+*.tmp
