@@ -22,4 +22,4 @@ async function main() {
   console.log("Scenarios delivered. Open http://localhost:5173 to investigate alerts and incidents.");
 }
 
-main().catch((error) => { console.error(`Scenario failed: ${error.message}`); process.exit(1); });
+main().catch((error) => { console.error(`Scenario failed: ${error.message}`); process.exitCode = 1; });

@@ -22,14 +22,17 @@ let token = process.env.HYDRA_TOKEN?.trim() ?? "";
 
 async function parse(response: Response) {
   const body = await response.json().catch(() => ({})) as Record<string, any>;
+  if (response.status === 401) {
+    throw new Error("Credenciais recusadas. Confira HYDRA_EMAIL e HYDRA_PASSWORD no arquivo .env");
+  }
   if (!response.ok) throw new Error(`${response.status} ${body.error?.message ?? body.message ?? response.statusText}`);
   return body;
 }
 
 export async function authenticate(): Promise<string> {
-  if (token && token !== "seu_jwt_token_aqui") return token;
   const email = process.env.HYDRA_EMAIL?.trim().toLowerCase();
   const password = process.env.HYDRA_PASSWORD;
+  if ((!email || !password) && token && token !== "seu_jwt_token_aqui") return token;
   if (!email || !password) throw new Error("Configure HYDRA_EMAIL e HYDRA_PASSWORD no arquivo .env");
   const response = await fetch(`${baseUrl}/auth/login`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password }),

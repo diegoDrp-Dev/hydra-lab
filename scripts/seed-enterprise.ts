@@ -44,4 +44,4 @@ async function main() {
   }
 }
 
-main().catch((error) => { console.error(`Seed failed: ${error.message}`); process.exit(1); });
+main().catch((error) => { console.error(`Seed failed: ${error.message}`); process.exitCode = 1; });

@@ -16,7 +16,7 @@ async function main() {
     [labIncidents.length >= 1, `correlated lab incidents: ${labIncidents.length}/1`],
   ] as const;
   checks.forEach(([passed, label]) => console.log(`${passed ? "PASS" : "FAIL"} · ${label}`));
-  if (checks.some(([passed]) => !passed)) process.exit(1);
+  if (checks.some(([passed]) => !passed)) process.exitCode = 1;
 }
 
-main().catch((error) => { console.error(`Verification failed: ${error.message}`); process.exit(1); });
+main().catch((error) => { console.error(`Verification failed: ${error.message}`); process.exitCode = 1; });

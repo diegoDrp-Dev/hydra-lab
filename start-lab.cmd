@@ -27,7 +27,13 @@ if not exist "node_modules" call npm install
 if errorlevel 1 (echo [ERRO] Falha ao instalar dependencias. & pause & exit /b 1)
 echo [3/3] Executando validacao Enterprise...
 call npm run enterprise
-if errorlevel 1 (echo [ERRO] Validacao incompleta. & pause & exit /b 1)
+set "enterprise_exit=%ERRORLEVEL%"
+if not "%enterprise_exit%"=="0" (
+  echo [ERRO] Validacao interrompida. Confira as credenciais no arquivo .env.
+  start "" notepad.exe "%cd%\.env"
+  pause
+  exit /b %enterprise_exit%
+)
 start "" http://localhost:5173
 echo [OK] Laboratorio concluido.
 pause
