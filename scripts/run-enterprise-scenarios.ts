@@ -1,4 +1,4 @@
-import { ingest } from "./hydra-client";
+import { api, ingest } from "./hydra-client";
 
 const runId = `lab-${Date.now()}`;
 const base = { source: "hydra-lab", sourceType: "hydra-lab", host: { id: "lab-workstation-01", name: "LAB-WKS-01" } };
@@ -19,6 +19,14 @@ async function main() {
     network: { sourceIp: "192.0.2.10", destinationIp: "203.0.113.66", destinationPort: 443, bytesSent: 524288000 },
     rawEvent: { runId, scenario: "data-exfiltration", bytes: 524288000 }, metadata: { lab: true, mitre: "T1041" } });
   console.log(`[critical] data exfiltration · matches=${exfiltration.data.matches.length}`);
+  const alerts = (await api("/soc/alerts")).data as Array<{ id: string; match?: { event?: { rawEvent?: { runId?: string } } } }>;
+  const runAlertIds = alerts.filter((alert) => alert.match?.event?.rawEvent?.runId === runId).map((alert) => alert.id);
+  const createdCase = await api("/soc/cases", { method: "POST", body: JSON.stringify({
+    title: `LAB Investigation · ${runId}`,
+    description: "Automated investigation case generated from deterministic HYDRA-LAB telemetry.",
+    priority: "critical", alertIds: runAlertIds,
+  }) });
+  console.log(`[case] investigation created · alerts=${createdCase.data.alerts.length}`);
   console.log("Scenarios delivered. Open http://localhost:5173 to investigate alerts and incidents.");
 }
 
