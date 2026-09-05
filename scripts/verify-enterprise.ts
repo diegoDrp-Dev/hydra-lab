@@ -2,9 +2,10 @@ import { api, healthcheck } from "./hydra-client";
 
 async function main() {
   await healthcheck();
-  const [events, alerts, incidents, rules] = await Promise.all([
-    api("/events?limit=50"), api("/soc/alerts"), api("/soc/incidents"), api("/detections"),
-  ]);
+  const events = await api("/events?limit=50");
+  const alerts = await api("/soc/alerts");
+  const incidents = await api("/soc/incidents");
+  const rules = await api("/detections");
   const labEvents = events.data.filter((item: any) => item.source === "hydra-lab");
   const labAlerts = alerts.data.filter((item: any) => item.source === "hydra-lab");
   const labIncidents = incidents.data.filter((item: any) => item.alerts?.some((alert: any) => alert.source === "hydra-lab"));

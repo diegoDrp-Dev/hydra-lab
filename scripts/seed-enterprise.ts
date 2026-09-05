@@ -33,14 +33,19 @@ async function main() {
     }
   }
 
-  const correlations = (await api("/correlations")).data as Array<{ name: string }>;
-  if (!correlations.some((item) => item.name === "LAB · Authentication burst")) {
+  const correlations = (await api("/correlations")).data as Array<{ id: string; name: string; status: string; groupBy: string }>;
+  const legacy = correlations.find((item) => item.name === "LAB · Authentication burst" && item.groupBy === "user.name");
+  if (legacy?.status === "enabled") {
+    await api(`/correlations/${legacy.id}/status`, { method: "PATCH", body: JSON.stringify({ status: "disabled" }) });
+    console.log("[disabled] legacy authentication correlation");
+  }
+  if (!correlations.some((item) => item.name === "LAB · Authentication burst v2")) {
     await api("/correlations", { method: "POST", body: JSON.stringify({
-      name: "LAB · Authentication burst", description: "Correlates repeated password-spraying alerts",
-      windowMinutes: 10, threshold: 5, groupBy: "user.name", severities: ["high"], outputSeverity: "critical",
+      name: "LAB · Authentication burst v2", description: "Correlates repeated password-spraying alerts",
+      windowMinutes: 10, threshold: 5, groupBy: "entities.user.name", severities: ["high"], outputSeverity: "critical",
       mitreTechniques: ["T1110.003"], status: "enabled",
     }) });
-    console.log("[created] LAB · Authentication burst");
+    console.log("[created] LAB · Authentication burst v2");
   }
 }
 
