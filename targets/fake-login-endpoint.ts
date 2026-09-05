@@ -1,5 +1,4 @@
 import express, { Request, Response } from 'express';
-import { sendAttack } from '../scripts/api-client';
 
 /**
  * FAKE LOGIN ENDPOINT (Port 4002)
@@ -39,9 +38,6 @@ app.post('/login', (req: Request, res: Response) => {
   const { username, password } = req.body;
 
   console.log(`  ↳ Login attempt: username="${username}" (VULNERABILITY: No rate limiting)`);
-
-  // Alert Hydra of login activity to trigger brute-force detection rules
-  sendAttack(`http://localhost:${PORT}/login`);
 
   // Hardcoded credentials - extremely weak authentication
   const VALID_USERNAME = 'admin';

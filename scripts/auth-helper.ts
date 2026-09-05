@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -30,8 +29,8 @@ async function getHydraToken() {
             throw new Error(`Falha na autenticação: ${response.status} ${response.statusText}`);
         }
 
-        const data = await response.json();
-        const token = data.token;
+        const data = await response.json() as { data?: string };
+        const token = data.data;
 
         if (!token) throw new Error('Token não recebido na resposta da API.');
 

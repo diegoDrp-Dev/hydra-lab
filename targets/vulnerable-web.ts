@@ -1,5 +1,4 @@
 import express, { Request, Response } from 'express';
-import { sendAttack } from '../scripts/api-client';
 
 /**
  * VULNERABLE WEB (Port 4001)
@@ -34,9 +33,6 @@ app.use((req: Request, res: Response, next) => {
 app.get('/admin', (req: Request, res: Response) => {
   console.log(`  ↳ Admin panel accessed WITHOUT authentication (VULNERABILITY: exposed_admin_panel)`);
 
-  // Trigger Hydra scan when sensitive admin panel is accessed
-  sendAttack(`http://localhost:${PORT}/admin`);
-
   res.json({
     users: [
       { id: 1, name: 'Admin', email: 'admin@example.com', role: 'superadmin' },
@@ -65,9 +61,6 @@ app.get('/admin', (req: Request, res: Response) => {
  */
 app.get('/debug', (req: Request, res: Response) => {
   console.log(`  ↳ Debug endpoint leaking internal information (VULNERABILITY: Information disclosure)`);
-
-  // Information disclosure also triggers a SOC event
-  sendAttack(`http://localhost:${PORT}/debug`);
 
   res.json({
     environment: 'production',
